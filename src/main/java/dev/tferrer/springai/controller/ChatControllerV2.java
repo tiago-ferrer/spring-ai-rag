@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +32,8 @@ public class ChatControllerV2 {
                              @Value("${app.rag.enabled:true}") boolean ragEnabled) {
         ChatClient.Builder configured = builder.defaultAdvisors(portugueseAdvisor);
         if (ragEnabled) {
-            configured = configured.defaultAdvisors(QuestionAnswerAdvisor.builder(vectorStore).build());
+            configured = configured.defaultAdvisors(QuestionAnswerAdvisor.builder(vectorStore)
+                    .searchRequest(SearchRequest.builder().topK(3).build()).build());
         }
         this.chatClient = configured.build();
         this.fatoTools = fatoTools;
