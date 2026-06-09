@@ -5,17 +5,20 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 
 #Fase 1 - Indexação: chunks viram vetores e vão para o vector DB
 chunks = [
-    "Java é a melhor linguagem de programção",
-    "A turma 2TDSPS se forma no meio de 2026",
-    "O sexto CP de Java Advanced vai acontecer dia 20/05",
-    "A disciplina de Java Advanced tem duração de um ano e seis CPs"
+    "Java é a melhor linguagem de programação",
+    "A turma ADJT se forma no segundo semestre de 2026",
+    "Alunos da ADJT precisam fazer uma prova presencial agendada",
+    "Da fase 1 a 4 da ADJT existe um Tech Challenge que tem nota total de 90",
+    "A fase 5 o Hackathon vale 90 pontos",
+    "A nota final de cada fase é a soma da nota do tech challenge ou hackathon com 10 pontos prova presencial"
 ]
 
 vetores_chunks = model.encode(chunks)
 
 #Fase 2 Consulta: pergunta vira vetor e busca o chunk mais próximo
 
-pergunta = input("Digite sua pergunta: ")
+# pergunta = input("Digite sua pergunta: ")
+pergunta = "Se eu tirei 80 na fase 4 e 10 na presencial, qual a minha nota final?"
 vetor_pergunta = model.encode([pergunta])
 
 print(f"Vetor pergunta: {vetor_pergunta}")
