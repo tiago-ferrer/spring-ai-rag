@@ -50,7 +50,7 @@ services:
       - "3000:8080"
     environment:
       - ENABLE_OLLAMA_API=false
-      - OPENAI_API_BASE_URL=http://host.docker.internal:8080/v4
+      - OPENAI_API_BASE_URL=http://host.docker.internal:8080/v3
       - OPENAI_API_KEY=spring-ai-rag
       - WEBUI_AUTH=false
     volumes:

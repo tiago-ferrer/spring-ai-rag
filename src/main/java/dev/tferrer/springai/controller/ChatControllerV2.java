@@ -1,7 +1,7 @@
 package dev.tferrer.springai.controller;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import dev.tferrer.springai.advisor.PortugueseResponseAdvisor;
+import dev.tferrer.springai.dto.*;
 import dev.tferrer.springai.tools.FatoTools;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +43,7 @@ public class ChatControllerV2 {
     public ModelsResponse models() {
         log.info("GET /v2/models");
         return new ModelsResponse("list", List.of(
-                new Model("qwen3:8b", "model", Instant.now().getEpochSecond(), "ollama")
+                new ModelEntry("qwen3:8b", "model", Instant.now().getEpochSecond(), "ollama")
         ));
     }
 
@@ -51,7 +51,7 @@ public class ChatControllerV2 {
     public ChatCompletionResponse completions(@RequestBody ChatCompletionRequest request) {
         String userMessage = request.messages().reversed().stream()
                 .filter(m -> "user".equals(m.role()))
-                .map(Message::content)
+                .map(ChatMessage::content)
                 .findFirst()
                 .orElse("");
 
@@ -70,36 +70,7 @@ public class ChatControllerV2 {
                 "chat.completion",
                 Instant.now().getEpochSecond(),
                 request.model(),
-                List.of(new Choice(0, new Message("assistant", resposta), "stop"))
+                List.of(new Choice(0, new ChatMessage("assistant", resposta), "stop"))
         );
     }
-
-    // --- DTOs ---
-
-    public record ChatCompletionRequest(String model, List<Message> messages) {}
-
-    public record Message(String role, String content) {}
-
-    public record ChatCompletionResponse(
-            String id,
-            String object,
-            long created,
-            String model,
-            List<Choice> choices
-    ) {}
-
-    public record Choice(
-            int index,
-            Message message,
-            @JsonProperty("finish_reason") String finishReason
-    ) {}
-
-    public record ModelsResponse(String object, List<Model> data) {}
-
-    public record Model(
-            String id,
-            String object,
-            long created,
-            @JsonProperty("owned_by") String ownedBy
-    ) {}
 }
